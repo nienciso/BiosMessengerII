@@ -1,0 +1,271 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="BDMessengerIIModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Categoria">
+          <Key>
+            <PropertyRef Name="Codigo" />
+          </Key>
+          <Property Name="Codigo" Type="char" MaxLength="3" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Mensajes">
+          <Key>
+            <PropertyRef Name="NumeroInterno" />
+          </Key>
+          <Property Name="NumeroInterno" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MenAsunto" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="MenTexto" Type="varchar(max)" Nullable="false" />
+          <Property Name="FechaEnv" Type="datetime" Nullable="false" />
+          <Property Name="UsuE" Type="varchar" MaxLength="8" Nullable="false" />
+          <Property Name="FechaCad" Type="date" Nullable="false" />
+          <Property Name="Codigo" Type="char" MaxLength="3" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Recibe">
+          <Key>
+            <PropertyRef Name="NumeroInterno" />
+            <PropertyRef Name="NomUsu" />
+          </Key>
+          <Property Name="NumeroInterno" Type="int" Nullable="false" />
+          <Property Name="NomUsu" Type="varchar" MaxLength="8" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Usuario">
+          <Key>
+            <PropertyRef Name="NomUsu" />
+          </Key>
+          <Property Name="NomUsu" Type="varchar" MaxLength="8" Nullable="false" />
+          <Property Name="PassUsu" Type="varchar" MaxLength="8" Nullable="false" />
+          <Property Name="NomCUsu" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="NacUsu" Type="date" Nullable="false" />
+          <Property Name="Mail" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Mensajes__Codigo__4316F928">
+          <End Role="Categoria" Type="Self.Categoria" Multiplicity="1" />
+          <End Role="Mensajes" Type="Self.Mensajes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Categoria">
+              <PropertyRef Name="Codigo" />
+            </Principal>
+            <Dependent Role="Mensajes">
+              <PropertyRef Name="Codigo" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Mensajes__UsuE__4222D4EF">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Mensajes" Type="Self.Mensajes" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="NomUsu" />
+            </Principal>
+            <Dependent Role="Mensajes">
+              <PropertyRef Name="UsuE" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Recibe__NomUsu__46E78A0C">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Recibe" Type="Self.Recibe" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="NomUsu" />
+            </Principal>
+            <Dependent Role="Recibe">
+              <PropertyRef Name="NomUsu" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Recibe__NumeroIn__45F365D3">
+          <End Role="Mensajes" Type="Self.Mensajes" Multiplicity="1" />
+          <End Role="Recibe" Type="Self.Recibe" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Mensajes">
+              <PropertyRef Name="NumeroInterno" />
+            </Principal>
+            <Dependent Role="Recibe">
+              <PropertyRef Name="NumeroInterno" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="BDMessengerIIModelStoreContainer">
+          <EntitySet Name="Categoria" EntityType="Self.Categoria" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Mensajes" EntityType="Self.Mensajes" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Recibe" EntityType="Self.Recibe" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Usuario" EntityType="Self.Usuario" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Mensajes__Codigo__4316F928" Association="Self.FK__Mensajes__Codigo__4316F928">
+            <End Role="Categoria" EntitySet="Categoria" />
+            <End Role="Mensajes" EntitySet="Mensajes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Mensajes__UsuE__4222D4EF" Association="Self.FK__Mensajes__UsuE__4222D4EF">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Mensajes" EntitySet="Mensajes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Recibe__NomUsu__46E78A0C" Association="Self.FK__Recibe__NomUsu__46E78A0C">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Recibe" EntitySet="Recibe" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Recibe__NumeroIn__45F365D3" Association="Self.FK__Recibe__NumeroIn__45F365D3">
+            <End Role="Mensajes" EntitySet="Mensajes" />
+            <End Role="Recibe" EntitySet="Recibe" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BDMessengerIIModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Categoria">
+          <Key>
+            <PropertyRef Name="Codigo" />
+          </Key>
+          <Property Name="Codigo" Type="String" MaxLength="3" FixedLength="true" Unicode="false" Nullable="false" />
+          <Property Name="Nombre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Mensajes">
+          <Key>
+            <PropertyRef Name="NumeroInterno" />
+          </Key>
+          <Property Name="NumeroInterno" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MenAsunto" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="MenTexto" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FechaEnv" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="FechaCad" Type="DateTime" Nullable="false" Precision="0" />
+          <NavigationProperty Name="Categoria" Relationship="Self.FK__Mensajes__Codigo__4316F928" FromRole="Mensajes" ToRole="Categoria" />
+          <NavigationProperty Name="UsuarioEmisor" Relationship="Self.FK__Mensajes__UsuE__4222D4EF" FromRole="Mensajes" ToRole="Usuario" />
+          <NavigationProperty Name="UsuarioRecibe" Relationship="Self.Recibe" FromRole="Mensajes" ToRole="Usuario" />
+        </EntityType>
+        <EntityType Name="Usuario">
+          <Key>
+            <PropertyRef Name="NomUsu" />
+          </Key>
+          <Property Name="NomUsu" Type="String" MaxLength="8" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="PassUsu" Type="String" MaxLength="8" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="NomCUsu" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="NacUsu" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Mail" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Mensajes__Codigo__4316F928">
+          <End Role="Categoria" Type="Self.Categoria" Multiplicity="1" />
+          <End Role="Mensajes" Type="Self.Mensajes" Multiplicity="*" />
+        </Association>
+        <Association Name="FK__Mensajes__UsuE__4222D4EF">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Mensajes" Type="Self.Mensajes" Multiplicity="*" />
+        </Association>
+        <Association Name="Recibe">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="*" />
+          <End Role="Mensajes" Type="Self.Mensajes" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="BDMessengerIIEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Categoria" EntityType="Self.Categoria" />
+          <EntitySet Name="Mensajes" EntityType="Self.Mensajes" />
+          <EntitySet Name="Usuario" EntityType="Self.Usuario" />
+          <AssociationSet Name="FK__Mensajes__Codigo__4316F928" Association="Self.FK__Mensajes__Codigo__4316F928">
+            <End Role="Categoria" EntitySet="Categoria" />
+            <End Role="Mensajes" EntitySet="Mensajes" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Mensajes__UsuE__4222D4EF" Association="Self.FK__Mensajes__UsuE__4222D4EF">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Mensajes" EntitySet="Mensajes" />
+          </AssociationSet>
+          <AssociationSet Name="Recibe" Association="Self.Recibe">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Mensajes" EntitySet="Mensajes" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BDMessengerIIModelStoreContainer" CdmEntityContainer="BDMessengerIIEntities">
+          <EntitySetMapping Name="Categoria">
+            <EntityTypeMapping TypeName="BDMessengerIIModel.Categoria">
+              <MappingFragment StoreEntitySet="Categoria">
+                <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Mensajes">
+            <EntityTypeMapping TypeName="BDMessengerIIModel.Mensajes">
+              <MappingFragment StoreEntitySet="Mensajes">
+                <ScalarProperty Name="NumeroInterno" ColumnName="NumeroInterno" />
+                <ScalarProperty Name="MenAsunto" ColumnName="MenAsunto" />
+                <ScalarProperty Name="MenTexto" ColumnName="MenTexto" />
+                <ScalarProperty Name="FechaEnv" ColumnName="FechaEnv" />
+                <ScalarProperty Name="FechaCad" ColumnName="FechaCad" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Usuario">
+            <EntityTypeMapping TypeName="BDMessengerIIModel.Usuario">
+              <MappingFragment StoreEntitySet="Usuario">
+                <ScalarProperty Name="NomUsu" ColumnName="NomUsu" />
+                <ScalarProperty Name="PassUsu" ColumnName="PassUsu" />
+                <ScalarProperty Name="NomCUsu" ColumnName="NomCUsu" />
+                <ScalarProperty Name="NacUsu" ColumnName="NacUsu" />
+                <ScalarProperty Name="Mail" ColumnName="Mail" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="FK__Mensajes__Codigo__4316F928" TypeName="BDMessengerIIModel.FK__Mensajes__Codigo__4316F928" StoreEntitySet="Mensajes">
+            <EndProperty Name="Categoria">
+              <ScalarProperty Name="Codigo" ColumnName="Codigo" />
+            </EndProperty>
+            <EndProperty Name="Mensajes">
+              <ScalarProperty Name="NumeroInterno" ColumnName="NumeroInterno" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="FK__Mensajes__UsuE__4222D4EF" TypeName="BDMessengerIIModel.FK__Mensajes__UsuE__4222D4EF" StoreEntitySet="Mensajes">
+            <EndProperty Name="Usuario">
+              <ScalarProperty Name="NomUsu" ColumnName="UsuE" />
+            </EndProperty>
+            <EndProperty Name="Mensajes">
+              <ScalarProperty Name="NumeroInterno" ColumnName="NumeroInterno" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <AssociationSetMapping Name="Recibe" TypeName="BDMessengerIIModel.Recibe" StoreEntitySet="Recibe">
+            <EndProperty Name="Usuario">
+              <ScalarProperty Name="NomUsu" ColumnName="NomUsu" />
+            </EndProperty>
+            <EndProperty Name="Mensajes">
+              <ScalarProperty Name="NumeroInterno" ColumnName="NumeroInterno" />
+            </EndProperty>
+          </AssociationSetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="false" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Ninguno" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams>
+      <Diagram DiagramId="f503ce9463c546a3b43e9380839182fa" Name="Diagram1" ZoomLevel="86">
+        <EntityTypeShape EntityType="BDMessengerIIModel.Categoria" Width="1.5" PointX="0.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDMessengerIIModel.Mensajes" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDMessengerIIModel.Usuario" Width="1.5" PointX="0.75" PointY="1.25" IsExpanded="true" />
+        <AssociationConnector Association="BDMessengerIIModel.FK__Mensajes__Codigo__4316F928" ManuallyRouted="false" />
+        <AssociationConnector Association="BDMessengerIIModel.FK__Mensajes__UsuE__4222D4EF" ManuallyRouted="false" />
+        <AssociationConnector Association="BDMessengerIIModel.Recibe" ManuallyRouted="false" />
+      </Diagram>
+    </Diagrams>
+  </Designer>
+</edmx:Edmx>

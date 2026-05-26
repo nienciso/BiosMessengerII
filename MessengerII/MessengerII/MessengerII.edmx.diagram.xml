@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5b54f399214b4fdca6ec2d2bc52868d7" Name="Diagram1">
+        <EntityTypeShape EntityType="BDMessengerIIModel.Categoria" Width="1.5" PointX="1.5" PointY="5.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDMessengerIIModel.Mensajes" Width="1.5" PointX="4.5" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDMessengerIIModel.Usuario" Width="1.5" PointX="0.75" PointY="1.25" IsExpanded="true" />
+        <AssociationConnector Association="BDMessengerIIModel.FK__Mensajes__Codigo__4316F928" ManuallyRouted="true" >
+          <ConnectorPoint PointX="2.65625" PointY="5.375" />
+          <ConnectorPoint PointX="2.65625" PointY="3.5499886067708335" />
+          <ConnectorPoint PointX="4.5" PointY="3.5499886067708335" />
+        </AssociationConnector>
+        <AssociationConnector Association="BDMessengerIIModel.FK__Mensajes__UsuE__4222D4EF" ManuallyRouted="false" />
+        <AssociationConnector Association="BDMessengerIIModel.Recibe" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
